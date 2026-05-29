@@ -9,7 +9,7 @@
 
 # Use the dev image to build and install dependencies.
 # The builder stage is also used directly in development (see compose.yaml).
-FROM dhi.io/python:3.12-dev@sha256:d5006d334c66ca6129f4488cae0c8db4dddfb6648328fc64f30817e8932e6c84 AS builder
+FROM dhi.io/python:3.12-dev@sha256:2e921bbbccfa7cecd4b6eb157589b8e559238695c0d71f62ef9978b2fd3b791d AS builder
 
 WORKDIR /app
 
