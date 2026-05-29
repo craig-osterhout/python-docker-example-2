@@ -9,7 +9,7 @@
 
 # Use the dev image to build and install dependencies.
 # The builder stage is also used directly in development (see compose.yaml).
-FROM dhi.io/python:3.12-dev AS builder
+FROM dhi.io/python:3.12-dev@sha256:d5006d334c66ca6129f4488cae0c8db4dddfb6648328fc64f30817e8932e6c84 AS builder
 
 WORKDIR /app
 
@@ -35,7 +35,7 @@ CMD ["/venv/bin/python3", "-m", "uvicorn", "app:app", "--host=0.0.0.0", "--port=
 
 
 # Use the minimal runtime image for production. It runs as nonroot by default.
-FROM dhi.io/python:3.12
+FROM dhi.io/python:3.12@sha256:d5006d334c66ca6129f4488cae0c8db4dddfb6648328fc64f30817e8932e6c84
 
 WORKDIR /app
 
