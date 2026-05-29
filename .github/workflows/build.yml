@@ -53,4 +53,6 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           push: true
+          sbom: true
+          provenance: mode=max
           tags: ${{ vars.DOCKER_USERNAME }}/${{ github.event.repository.name }}:latest
