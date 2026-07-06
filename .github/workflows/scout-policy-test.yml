@@ -84,7 +84,7 @@ jobs:
         with:
           command: compare
           image: ${{ env.IMAGE_NAME }}
-          to-env: production
+          to: ${{ vars.DOCKER_USERNAME }}/${{ github.event.repository.name }}:latest
           exit-on: policy
           policy-config: policies.json
           organization: ${{ vars.DOCKER_USERNAME }}
