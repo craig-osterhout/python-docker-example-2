@@ -42,10 +42,11 @@ jobs:
           tags: ${{ env.IMAGE_NAME }}
 
       - name: Evaluate policies
-        uses: docker/scout-action@v1
+        uses: docker/scout-action@v1.23.1
         with:
           command: policy
           image: ${{ env.IMAGE_NAME }}
+          organization: ${{ vars.DOCKER_USERNAME }}
 
   # Tests the 'command: compare' migration example from local.md
   policy-compare:
@@ -79,10 +80,11 @@ jobs:
           tags: ${{ env.IMAGE_NAME }}
 
       - name: Compare against production
-        uses: docker/scout-action@v1
+        uses: docker/scout-action@v1.23.1
         with:
           command: compare
           image: ${{ env.IMAGE_NAME }}
           to-env: production
           exit-on: policy
           policy-config: policies.json
+          organization: ${{ vars.DOCKER_USERNAME }}
