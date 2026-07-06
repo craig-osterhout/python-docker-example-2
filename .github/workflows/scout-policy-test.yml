@@ -1,0 +1,90 @@
+name: Test Scout Policy Action
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  IMAGE_NAME: ${{ vars.DOCKER_USERNAME }}/${{ github.event.repository.name }}:test
+
+jobs:
+  # Tests the basic 'command: policy' example from local.md
+  policy-evaluate:
+    name: Evaluate policies
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Login to Docker Hardened Images
+        uses: docker/login-action@v4
+        with:
+          registry: dhi.io
+          username: ${{ vars.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build image
+        uses: docker/build-push-action@v7
+        with:
+          load: true
+          tags: ${{ env.IMAGE_NAME }}
+
+      - name: Evaluate policies
+        uses: docker/scout-action@v1.23.1
+        with:
+          command: policy
+          image: ${{ env.IMAGE_NAME }}
+          organization: ${{ vars.DOCKER_USERNAME }}
+
+  # Tests the 'command: compare' migration example from local.md
+  policy-compare:
+    name: Compare policies
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Login to Docker Hardened Images
+        uses: docker/login-action@v4
+        with:
+          registry: dhi.io
+          username: ${{ vars.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build image
+        uses: docker/build-push-action@v7
+        with:
+          load: true
+          tags: ${{ env.IMAGE_NAME }}
+
+      - name: Compare against production
+        uses: docker/scout-action@v1.23.1
+        with:
+          command: compare
+          image: ${{ env.IMAGE_NAME }}
+          to: ${{ vars.DOCKER_USERNAME }}/${{ github.event.repository.name }}:latest
+          exit-on: policy
+          policy-config: policies.json
+          organization: ${{ vars.DOCKER_USERNAME }}

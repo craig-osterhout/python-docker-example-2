@@ -1,0 +1,11 @@
+{
+  "policies": [
+    {
+      "name": "fixable-vulnerabilities",
+      "config": {
+        "severities": ["CRITICAL"],
+        "grace_period_days": 14
+      }
+    }
+  ]
+}
